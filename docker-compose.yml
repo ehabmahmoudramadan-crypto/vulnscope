@@ -1,0 +1,65 @@
+# The backend half of VulnScope: the checks a browser cannot do.
+#
+#   docker compose up --build            # api + db + the demo target + ZAP
+#   docker compose --profile scan up     # also run a ZAP baseline against the demo
+#
+# The demo service serves the same build the browser demo uses (run
+# `npm run build` first), so the API and ZAP scan exactly the same files the
+# live page scans. Nothing here can be pointed at another host: DEMO_TARGET_URL
+# and SCOPE_ALLOWLIST are what the scope guard checks.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vulnscope
+      POSTGRES_PASSWORD: vulnscope
+      POSTGRES_DB: vulnscope
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vulnscope -d vulnscope"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  demo:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://vulnscope:vulnscope@db:5432/vulnscope
+      DEMO_TARGET_URL: http://demo/
+      SCOPE_ALLOWLIST: demo,localhost
+      ZAP_URL: http://zap:8090
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      demo:
+        condition: service_started
+
+  zap:
+    image: ghcr.io/zaproxy/zap-stable
+    command: ["zap.sh", "-daemon", "-host", "0.0.0.0", "-port", "8090", "-config", "api.disablekey=true"]
+    ports:
+      - "8090:8090"
+
+  zap-baseline:
+    image: ghcr.io/zaproxy/zap-stable
+    profiles: ["scan"]
+    command: ["zap-baseline.py", "-t", "http://demo/", "-r", "baseline.html"]
+    volumes:
+      - ./reports:/zap/wrk:rw
+    depends_on:
+      demo:
+        condition: service_started
+
+volumes:
+  pgdata:

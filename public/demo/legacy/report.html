@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ledgerly — legacy report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="mark">Ledgerly</span>
+    <nav><a href="../index.html">Back to the site</a></nav>
+  </header>
+
+  <main class="narrow">
+    <h1>Quarterly report</h1>
+    <p class="muted">The old report page prints the quarter you ask for straight into the document.</p>
+    <div id="report"></div>
+  </main>
+
+  <script>
+    // Quarter comes from the URL: report.html?quarter=Q3
+    var quarter = new URLSearchParams(location.search).get('quarter') || 'Q2';
+    document.write('<h2>Results for ' + quarter + '</h2>');
+    document.write('<p>Invoiced: £48,120 · collected: £44,900 · overdue: £3,220</p>');
+  </script>
+</body>
+</html>

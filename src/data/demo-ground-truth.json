@@ -1,0 +1,17 @@
+{
+  "note": "Every weakness deliberately planted in the bundled demo target, written down before the rules were run against it. The assessment page compares what the engine found against this list.",
+  "planted": [
+    { "ruleId": "VS-DOM-01", "where": "demo/app.js — showResults() fed from location.search, and reminderFromHash() fed from location.hash" },
+    { "ruleId": "VS-DOM-02", "where": "demo/legacy/report.html — document.write() fed from the quarter parameter" },
+    { "ruleId": "VS-JS-03", "where": "demo/app.js — the calculator eval()s the field value" },
+    { "ruleId": "VS-MIX-04", "where": "demo/index.html — tracking pixel loaded over http://" },
+    { "ruleId": "VS-SRI-05", "where": "demo/index.html and demo/legacy/report.html — jQuery and Bootstrap from CDNs with no integrity attribute" },
+    { "ruleId": "VS-LIB-06", "where": "demo/index.html — jQuery 1.12.4; demo/legacy/report.html — Bootstrap 3.3.7" },
+    { "ruleId": "VS-SEC-07", "where": "demo/app.js — a live-shaped payment key in LEDGERLY_CONFIG" },
+    { "ruleId": "VS-CMT-08", "where": "demo/index.html — an ops comment naming an internal address and the password's location" },
+    { "ruleId": "VS-FRM-09", "where": "demo/login.html — the sign-in form uses method=get" },
+    { "ruleId": "VS-FRM-10", "where": "demo/login.html — the password field carries no autocomplete hint" },
+    { "ruleId": "VS-LNK-11", "where": "demo/index.html — the legacy reports link opens target=_blank with no rel" }
+  ],
+  "expectedHeaderFindings": "Header findings (VS-HDR-*) describe the hosting edge that serves the demo, not the demo's own code. They are expected and are not counted against the planted list."
+}

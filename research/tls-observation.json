@@ -1,0 +1,33 @@
+{
+  "cipher": "TLS_AES_128_GCM_SHA256",
+  "cipher_bits": 128,
+  "days_to_expiry": 70,
+  "host": "ehabmahmoudramadan-crypto.github.io",
+  "issuer": {
+    "commonName": "YR2",
+    "countryName": "US",
+    "organizationName": "Let's Encrypt"
+  },
+  "not_after": "Feb 26 23:45:44 2027 GMT",
+  "not_before": "Nov 28 23:45:45 2026 GMT",
+  "observed_at": "2026-12-18T16:59:15.107441+00:00",
+  "peer_certificate_present": true,
+  "port": 443,
+  "probe": "research/tls-probe.py (Python ssl, real handshake)",
+  "protocol": "TLSv1.3",
+  "reachable": true,
+  "requested_url": "https://ehabmahmoudramadan-crypto.github.io/",
+  "san": [
+    "*.github.com",
+    "*.github.io",
+    "*.githubusercontent.com",
+    "github.com",
+    "github.io",
+    "githubusercontent.com"
+  ],
+  "server_name_indication": "ehabmahmoudramadan-crypto.github.io",
+  "subject": {
+    "commonName": "*.github.io"
+  },
+  "weak_protocol": false
+}

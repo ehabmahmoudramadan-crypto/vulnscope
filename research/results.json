@@ -1,0 +1,476 @@
+{
+  "generated": "2026-12-18T17:09:21.222Z",
+  "engine": {
+    "rules": 12,
+    "scope": "content rules only; header rules are presence checks with no false-positive surface"
+  },
+  "corpus": {
+    "samples": 34,
+    "vulnerable": 17,
+    "clean": 17,
+    "plantedIssues": 19,
+    "authoredBy": "the same author as the rules (optimistic case)"
+  },
+  "sampleLevel": {
+    "truePositives": 16,
+    "falsePositives": 0,
+    "falseNegatives": 1,
+    "trueNegatives": 17,
+    "precision": 1,
+    "recall": 0.941,
+    "f1": 0.97,
+    "accuracy": 0.971
+  },
+  "baseline": {
+    "truePositives": 6,
+    "falsePositives": 5,
+    "falseNegatives": 11,
+    "trueNegatives": 12,
+    "precision": 0.545,
+    "recall": 0.353,
+    "f1": 0.429,
+    "accuracy": 0.529
+  },
+  "perRule": [
+    {
+      "ruleId": "VS-DOM-01",
+      "title": "DOM sink receives attacker-controlled input",
+      "planted": 3,
+      "detected": 2,
+      "missed": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-DOM-02",
+      "title": "document.write receives attacker-controlled input",
+      "planted": 2,
+      "detected": 2,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-JS-03",
+      "title": "eval or Function constructor runs a runtime string",
+      "planted": 2,
+      "detected": 2,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-MIX-04",
+      "title": "Subresource is loaded over plain HTTP",
+      "planted": 1,
+      "detected": 1,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-SRI-05",
+      "title": "Third-party script is loaded without an integrity hash",
+      "planted": 3,
+      "detected": 3,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-LIB-06",
+      "title": "Pinned library version sits below a published fix",
+      "planted": 2,
+      "detected": 2,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-SEC-07",
+      "title": "Credential material is embedded in shipped source",
+      "planted": 1,
+      "detected": 1,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-CMT-08",
+      "title": "Comment leaks internal detail",
+      "planted": 1,
+      "detected": 1,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-FRM-09",
+      "title": "Password field is submitted in the URL",
+      "planted": 2,
+      "detected": 2,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-FRM-10",
+      "title": "Password field asks the browser to remember it",
+      "planted": 1,
+      "detected": 1,
+      "missed": 0,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "VS-LNK-11",
+      "title": "New tab can reach back into this page",
+      "planted": 1,
+      "detected": 1,
+      "missed": 0,
+      "falsePositives": 0
+    }
+  ],
+  "falsePositives": [],
+  "misses": [
+    {
+      "sample": "v16",
+      "ruleId": "VS-DOM-01",
+      "note": "taint crosses a function boundary: the sink is inside paint()"
+    }
+  ],
+  "perSample": [
+    {
+      "id": "v01",
+      "kind": "js",
+      "planted": [
+        "VS-DOM-01"
+      ],
+      "detected": [
+        "VS-DOM-01"
+      ],
+      "note": "query string written straight into innerHTML",
+      "verdict": "agree"
+    },
+    {
+      "id": "v02",
+      "kind": "js",
+      "planted": [
+        "VS-DOM-01"
+      ],
+      "detected": [
+        "VS-DOM-01"
+      ],
+      "note": "hash copied into a local variable, then into innerHTML",
+      "verdict": "agree"
+    },
+    {
+      "id": "v03",
+      "kind": "html",
+      "planted": [
+        "VS-DOM-02"
+      ],
+      "detected": [
+        "VS-DOM-02"
+      ],
+      "note": "document.write fed from the query string",
+      "verdict": "agree"
+    },
+    {
+      "id": "v04",
+      "kind": "js",
+      "planted": [
+        "VS-JS-03"
+      ],
+      "detected": [
+        "VS-JS-03"
+      ],
+      "note": "eval of a form field",
+      "verdict": "agree"
+    },
+    {
+      "id": "v05",
+      "kind": "html",
+      "planted": [
+        "VS-MIX-04"
+      ],
+      "detected": [
+        "VS-MIX-04"
+      ],
+      "note": "plain-HTTP subresource on an HTTPS page",
+      "verdict": "agree"
+    },
+    {
+      "id": "v06",
+      "kind": "html",
+      "planted": [
+        "VS-SRI-05"
+      ],
+      "detected": [
+        "VS-SRI-05"
+      ],
+      "note": "third-party script with no integrity hash",
+      "verdict": "agree"
+    },
+    {
+      "id": "v07",
+      "kind": "js",
+      "planted": [
+        "VS-SEC-07"
+      ],
+      "detected": [
+        "VS-SEC-07"
+      ],
+      "note": "live-shaped API key in client configuration",
+      "verdict": "agree"
+    },
+    {
+      "id": "v08",
+      "kind": "html",
+      "planted": [
+        "VS-CMT-08"
+      ],
+      "detected": [
+        "VS-CMT-08"
+      ],
+      "note": "comment naming an internal address and where the password lives",
+      "verdict": "agree"
+    },
+    {
+      "id": "v09",
+      "kind": "html",
+      "planted": [
+        "VS-FRM-09"
+      ],
+      "detected": [
+        "VS-FRM-09"
+      ],
+      "note": "password submitted with GET; autocomplete is handled correctly",
+      "verdict": "agree"
+    },
+    {
+      "id": "v10",
+      "kind": "html",
+      "planted": [
+        "VS-FRM-10"
+      ],
+      "detected": [
+        "VS-FRM-10"
+      ],
+      "note": "POST form whose password field has no autocomplete hint",
+      "verdict": "agree"
+    },
+    {
+      "id": "v11",
+      "kind": "html",
+      "planted": [
+        "VS-LNK-11"
+      ],
+      "detected": [
+        "VS-LNK-11"
+      ],
+      "note": "target=_blank with no rel",
+      "verdict": "agree"
+    },
+    {
+      "id": "v12",
+      "kind": "html",
+      "planted": [
+        "VS-LIB-06",
+        "VS-SRI-05"
+      ],
+      "detected": [
+        "VS-SRI-05",
+        "VS-LIB-06"
+      ],
+      "note": "jQuery 1.12.4 from a CDN, no integrity",
+      "verdict": "agree"
+    },
+    {
+      "id": "v13",
+      "kind": "js",
+      "planted": [
+        "VS-DOM-02"
+      ],
+      "detected": [
+        "VS-DOM-02"
+      ],
+      "note": "insertAdjacentHTML fed from the query string",
+      "verdict": "agree"
+    },
+    {
+      "id": "v14",
+      "kind": "html",
+      "planted": [
+        "VS-LIB-06",
+        "VS-SRI-05"
+      ],
+      "detected": [
+        "VS-SRI-05",
+        "VS-LIB-06"
+      ],
+      "note": "Bootstrap 3.3.7 stylesheet from a CDN, no integrity",
+      "verdict": "agree"
+    },
+    {
+      "id": "v15",
+      "kind": "js",
+      "planted": [
+        "VS-JS-03"
+      ],
+      "detected": [
+        "VS-JS-03"
+      ],
+      "note": "Function constructor built from a form field",
+      "verdict": "agree"
+    },
+    {
+      "id": "c01",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "innerHTML, but the value went through DOMPurify",
+      "verdict": "agree"
+    },
+    {
+      "id": "c02",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "tainted value written with textContent",
+      "verdict": "agree"
+    },
+    {
+      "id": "c03",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "innerHTML of a constant string",
+      "verdict": "agree"
+    },
+    {
+      "id": "c04",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "target=_blank with rel=noopener noreferrer",
+      "verdict": "agree"
+    },
+    {
+      "id": "c05",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "an ordinary layout comment",
+      "verdict": "agree"
+    },
+    {
+      "id": "c06",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "key read from the environment at build time",
+      "verdict": "agree"
+    },
+    {
+      "id": "c07",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "external script pinned with an integrity hash",
+      "verdict": "agree"
+    },
+    {
+      "id": "c08",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "JSON.parse instead of eval",
+      "verdict": "agree"
+    },
+    {
+      "id": "c09",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "POST form with the correct autocomplete hint",
+      "verdict": "agree"
+    },
+    {
+      "id": "c10",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "same-origin script needs no integrity hash",
+      "verdict": "agree"
+    },
+    {
+      "id": "c11",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "tainted variable that never reaches a sink",
+      "verdict": "agree"
+    },
+    {
+      "id": "c12",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "hard negative: innerHTML built from API data, no URL taint",
+      "verdict": "agree"
+    },
+    {
+      "id": "c13",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "eval of a constant",
+      "verdict": "agree"
+    },
+    {
+      "id": "c14",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "password field marked new-password",
+      "verdict": "agree"
+    },
+    {
+      "id": "c15",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "ordinary HTTPS image",
+      "verdict": "agree"
+    },
+    {
+      "id": "v16",
+      "kind": "js",
+      "planted": [
+        "VS-DOM-01"
+      ],
+      "detected": [],
+      "note": "taint crosses a function boundary: the sink is inside paint()",
+      "verdict": "miss"
+    },
+    {
+      "id": "v17",
+      "kind": "html",
+      "planted": [
+        "VS-FRM-09"
+      ],
+      "detected": [
+        "VS-FRM-09"
+      ],
+      "note": "form with no method attribute, so the browser defaults to GET",
+      "verdict": "agree"
+    },
+    {
+      "id": "c16",
+      "kind": "js",
+      "planted": [],
+      "detected": [],
+      "note": "innerHTML assigned from a local constant",
+      "verdict": "agree"
+    },
+    {
+      "id": "c17",
+      "kind": "html",
+      "planted": [],
+      "detected": [],
+      "note": "external stylesheet pinned with an integrity hash",
+      "verdict": "agree"
+    }
+  ]
+}

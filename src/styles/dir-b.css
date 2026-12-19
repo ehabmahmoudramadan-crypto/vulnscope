@@ -44,3 +44,112 @@
   --radius: 0px;
   --bar-h: 54px;
 }
+
+/* ---------- the ledger: one record per finding, nothing hidden ---------- */
+
+[data-dir='b'] .ledger { padding: 0 15px 6px; }
+
+[data-dir='b'] .ledger-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 0 8px;
+  border-bottom: 1px solid var(--line2);
+}
+[data-dir='b'] .ledger-group > span:first-child {
+  font: 600 10px/1 var(--ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+[data-dir='b'] .ledger-group-n { font: 500 10.5px/1 var(--mono); color: var(--fg3); }
+
+[data-dir='b'] .ledger-note {
+  padding: 8px 0 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--fg3);
+  max-width: 96ch;
+}
+
+[data-dir='b'] .record {
+  border-left: 3px solid var(--sev);
+  padding: 15px 0 13px 15px;
+  border-bottom: 1px solid var(--line);
+}
+[data-dir='b'] .record:last-child { border-bottom: 0; }
+
+[data-dir='b'] .record-head {
+  display: grid;
+  grid-template-columns: 26px 46px auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+}
+[data-dir='b'] .record-no { font: 400 10px/1 var(--mono); color: var(--fg3); }
+[data-dir='b'] .record-score { font: 600 20px/1 var(--mono); color: var(--sev); letter-spacing: -0.02em; }
+[data-dir='b'] .record-sev {
+  font: 600 9px/1 var(--ui);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--sev);
+}
+[data-dir='b'] .record-title { font: 600 15.5px/1.3 var(--ui); color: var(--fg); margin: 0; }
+[data-dir='b'] .record-conf { font: 400 10px/1 var(--mono); color: var(--fg3); white-space: nowrap; }
+
+[data-dir='b'] .record-meta {
+  font: 400 10px/1.5 var(--mono);
+  color: var(--fg3);
+  margin: 6px 0 10px 26px;
+}
+
+[data-dir='b'] .record-fields { display: flex; flex-direction: column; }
+[data-dir='b'] .field {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  padding: 7px 0;
+}
+[data-dir='b'] .field-k {
+  font: 600 8.5px/1.6 var(--ui);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+[data-dir='b'] .field-v { min-width: 0; }
+[data-dir='b'] .field-v p { font-size: 12.5px; line-height: 1.6; color: var(--fg2); max-width: 96ch; }
+
+[data-dir='b'] .record-evidence {
+  margin: 0;
+  padding: 9px 11px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--sev);
+  font: 400 11px/1.55 var(--mono);
+  color: var(--code-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+[data-dir='b'] .record-vector { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+[data-dir='b'] .record-vector code {
+  font: 400 10.5px/1.5 var(--mono);
+  color: var(--fg2);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  word-break: break-all;
+}
+
+[data-dir='b'] .replay { border-top: 0; padding-top: 8px; }
+[data-dir='b'] .replay-note { color: var(--fg3); }
+
+@media (max-width: 760px) {
+  [data-dir='b'] .ledger { padding: 0 11px 4px; }
+  [data-dir='b'] .record { padding-left: 11px; }
+  [data-dir='b'] .record-head { grid-template-columns: 22px 40px auto minmax(0, 1fr); row-gap: 4px; }
+  [data-dir='b'] .record-conf { grid-column: 2 / -1; }
+  [data-dir='b'] .record-title { grid-column: 1 / -1; margin-top: 4px; }
+  [data-dir='b'] .record-meta { margin-left: 0; }
+  [data-dir='b'] .field { grid-template-columns: 1fr; gap: 5px; }
+}

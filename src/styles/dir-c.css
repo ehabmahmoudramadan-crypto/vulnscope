@@ -1,0 +1,50 @@
+/* Direction C — signal board.
+   Audience: whoever has to grasp the shape of the risk before the details.
+   Fewer things on screen, much larger, grouped by severity rather than listed. */
+
+[data-dir='c'] {
+  --bg: #0a1526;
+  --bg1: #0f1e33;
+  --bg2: #152741;
+  --bg3: #1b3054;
+  --line: #1d2f4c;
+  --line2: #2a4064;
+  --line3: #3a5580;
+
+  --fg: #eaf1fb;
+  --fg2: #a3b6d0;
+  --fg3: #6f86a6;
+  --bar-bg: rgba(10, 21, 38, 0.94);
+
+  --crit: #ff5a5f;
+  --crit-ink: #ff9096;
+  --crit-line: rgba(255, 90, 95, 0.34);
+  --crit-bg: rgba(255, 90, 95, 0.14);
+  --high: #ff9550;
+  --high-ink: #ffb27f;
+  --high-line: rgba(255, 149, 80, 0.34);
+  --high-bg: rgba(255, 149, 80, 0.14);
+  --med: #ffc93c;
+  --med-ink: #ffdc85;
+  --med-line: rgba(255, 201, 60, 0.32);
+  --med-bg: rgba(255, 201, 60, 0.14);
+  --low: #5ea9ff;
+  --low-ink: #9ac6ff;
+  --low-line: rgba(94, 169, 255, 0.32);
+  --low-bg: rgba(94, 169, 255, 0.14);
+
+  --ok: #3ddc84;
+  --ok-ink: #7ff0b0;
+  --ok-line: rgba(61, 220, 132, 0.4);
+  --ok-bg: rgba(61, 220, 132, 0.12);
+
+  --code-bg: #071322;
+  --code-ink: #cfe0f5;
+}
+
+/* The run strip is the first thing a lead reads, so it carries weight here. */
+[data-dir='c'] .strip-cell { padding: 10px 16px; }
+[data-dir='c'] .strip-k { font-size: 9px; }
+[data-dir='c'] .strip-v { font-size: 20px; letter-spacing: -0.01em; }
+[data-dir='c'] .strip-sev-cell { font-size: 15px; padding: 10px 14px; }
+[data-dir='c'] .strip-sev-cell .glyph { font-size: 11px; }

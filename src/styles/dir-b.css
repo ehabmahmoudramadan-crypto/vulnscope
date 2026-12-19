@@ -1,0 +1,46 @@
+/* Direction B — audit ledger.
+   Audience: the assessor who has to hand a record to someone else.
+   Light, ruled, printable; nothing important hides behind a click. */
+
+[data-dir='b'] {
+  --bg: #eceff4;
+  --bg1: #ffffff;
+  --bg2: #f6f8fb;
+  --bg3: #e9edf3;
+  --line: #e2e7ee;
+  --line2: #cfd7e2;
+  --line3: #b3bfcd;
+
+  --fg: #101828;
+  --fg2: #475467;
+  --fg3: #667085;
+  --bar-bg: rgba(255, 255, 255, 0.96);
+
+  --crit: #b42318;
+  --crit-ink: #b42318;
+  --crit-line: #f0c2be;
+  --crit-bg: #fdf1f0;
+  --high: #b54708;
+  --high-ink: #b54708;
+  --high-line: #f2d2b6;
+  --high-bg: #fdf5ec;
+  --med: #7a5a00;
+  --med-ink: #7a5a00;
+  --med-line: #e6d49b;
+  --med-bg: #fdf8e6;
+  --low: #1d4ed8;
+  --low-ink: #1d4ed8;
+  --low-line: #c3d4f7;
+  --low-bg: #eff4fe;
+
+  --ok: #157347;
+  --ok-ink: #157347;
+  --ok-line: #bcdccb;
+  --ok-bg: #eef7f1;
+
+  --code-bg: #f5f7fa;
+  --code-ink: #1d2939;
+
+  --radius: 0px;
+  --bar-h: 54px;
+}

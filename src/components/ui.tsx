@@ -1,18 +1,42 @@
+import type { ReactNode } from 'react';
 import type { CheckOutcome, Finding, Severity } from '../engine';
 
-export function SeverityTag({ severity, score }: { severity: Severity; score?: number }) {
+export function Section({
+  title,
+  meta,
+  note,
+  actions,
+  flush,
+  children,
+}: {
+  title: string;
+  meta?: ReactNode;
+  note?: ReactNode;
+  actions?: ReactNode;
+  flush?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <span className={`sev sev-${severity}`}>
-      {severity}
-      {typeof score === 'number' ? <span className="sev-score">{score.toFixed(1)}</span> : null}
-    </span>
+    <section className="sec">
+      <header className="sec-head">
+        <h2>{title}</h2>
+        {actions}
+        {meta ? <span className="sec-meta">{meta}</span> : null}
+      </header>
+      {note ? <p className="sec-note">{note}</p> : null}
+      <div className={flush ? 'sec-body flush' : 'sec-body'}>{children}</div>
+    </section>
   );
 }
 
-export function ScoreBar({ score }: { score: number }) {
+export function SeverityChip({ severity }: { severity: Severity }) {
+  return <span className={`sev sev-${severity}`}>{severity}</span>;
+}
+
+export function ScoreMeter({ score, severity }: { score: number; severity: Severity }) {
   const cells = Array.from({ length: 10 }, (_, index) => index + 1);
   return (
-    <div className="scorebar" aria-hidden="true">
+    <div className={`scorebar sev-ink-${severity}`} aria-hidden="true">
       {cells.map((cell) => (
         <span key={cell} className={score >= cell - 0.5 ? 'cell on' : 'cell'} />
       ))}

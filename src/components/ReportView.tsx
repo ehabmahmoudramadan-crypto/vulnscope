@@ -1,18 +1,21 @@
-import type { ScanResult } from '../engine';
+import type { ScanResult, Severity } from '../engine';
 import { downloadJson, downloadPdf } from '../lib/pdf';
+import { Section } from './ui';
+
+const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low'];
 
 export default function ReportView({ scan, onRun }: { scan: ScanResult | null; onRun: () => void }) {
   if (!scan) {
     return (
-      <div className="view">
-        <div className="panel empty">
-          <h2>No report to build yet</h2>
-          <p>The report is generated from a completed assessment. Run one first, then come back here for the PDF.</p>
-          <button type="button" className="primary" onClick={onRun}>
-            Run assessment
-          </button>
-        </div>
-      </div>
+      <Section
+        title="No report yet"
+        meta="a report is generated from a run"
+        note="The PDF and the JSON are both built from a completed assessment. Run one first and this page fills with it."
+      >
+        <button type="button" className="btn btn-primary" onClick={onRun}>
+          Run assessment
+        </button>
+      </Section>
     );
   }
 
@@ -20,123 +23,137 @@ export default function ReportView({ scan, onRun }: { scan: ScanResult | null; o
   const passed = scan.checks.filter((check) => check.status === 'pass');
 
   return (
-    <div className="view">
-      <div className="brief">
-        <div className="brief-copy">
-          <p className="eyebrow">Report</p>
-          <h1>The deliverable.</h1>
-          <p className="lede">
-            A four-part PDF built from this run: summary, scope and method, findings with evidence and fixes, and the
-            raw response headers in an appendix. Nothing in it is written by hand.
-          </p>
-        </div>
-        <div className="brief-actions">
-          <button type="button" className="primary" onClick={() => downloadPdf(scan)}>
-            Download PDF
-          </button>
-          <button type="button" className="ghost" onClick={() => downloadJson(scan)}>
+    <Section
+      title="Report"
+      meta={`A4 · ${scan.findings.length} findings · scan ${scan.id}`}
+      note="One PDF, built from this run: summary, scope and method, every finding with its evidence and fix, and the raw response headers in an appendix. Nothing in it is written by hand."
+      actions={
+        <div className="sec-actions">
+          <button type="button" className="btn btn-sm" onClick={() => downloadJson(scan)}>
             Download JSON
           </button>
-          <p className="hint">A4 · {scan.findings.length} findings · scan {scan.id}</p>
+          <button type="button" className="btn btn-sm btn-primary" onClick={() => downloadPdf(scan)}>
+            Download PDF
+          </button>
         </div>
-      </div>
+      }
+    >
+      <div className="sheet-wrap">
+        <article className="sheet">
+          <header className="sheet-head">
+            <span className="sheet-brand">VULNSCOPE</span>
+            <span className="sheet-sub">Web application assessment</span>
+            <span className="sheet-date">{finished.toISOString().slice(0, 16).replace('T', ' ')} UTC</span>
+          </header>
 
-      <article className="paper">
-        <header className="paper-head">
-          <div className="paper-brand">
-            <span className="paper-mark">VULNSCOPE</span>
-            <span className="paper-sub">Web application assessment</span>
+          <h1 className="sheet-title">Assessment report</h1>
+          <p className="sheet-target">{scan.target}</p>
+          <p className="sheet-meta">
+            Scan {scan.id} · engine {scan.engine.version} with {scan.engine.rules} rules · {scan.durationMs} ms ·{' '}
+            {scan.pages.length} pages · {scan.scripts.length} scripts
+          </p>
+
+          <h2 className="sheet-h2">
+            <span className="sheet-n">01</span> Summary
+          </h2>
+          <div className="sheet-band">
+            {SEVERITIES.map((severity) => (
+              <div className={`sheet-band-cell sev-b-${severity}`} key={severity}>
+                <span className="sheet-band-n">{scan.score.bySeverity[severity]}</span>
+                <span className="sheet-band-k">{severity}</span>
+              </div>
+            ))}
           </div>
-          <span className="paper-date mono">{finished.toISOString().slice(0, 16).replace('T', ' ')} UTC</span>
-        </header>
+          <p>
+            {scan.findings.length} findings across {scan.pages.length} pages, highest CVSS 3.1 base score{' '}
+            {scan.score.max.toFixed(1)} and a mean of {scan.score.average.toFixed(1)}. OWASP categories touched:{' '}
+            {scan.score.owaspCovered.join(', ') || 'none'}.
+          </p>
+          <p className="sheet-note">
+            The mean is the arithmetic mean of every finding's base score. It sits next to the worst single score on
+            purpose: an average alone hides the outlier, and a maximum alone hides the pile.
+          </p>
 
-        <h2 className="paper-title">Assessment report</h2>
-        <p className="paper-target mono">{scan.target}</p>
-        <p className="paper-meta">
-          Scan {scan.id} · {scan.findings.length} findings · highest CVSS {scan.score.max.toFixed(1)} · mean score{' '}
-          {scan.score.average.toFixed(1)} · {scan.durationMs} ms · engine {scan.engine.version} with {scan.engine.rules}{' '}
-          rules
-        </p>
+          <h2 className="sheet-h2">
+            <span className="sheet-n">02</span> Scope and method
+          </h2>
+          <p>
+            Covered: {scan.pages.map((page) => page.path).join(', ')}, plus {scan.scripts.length} script resources served
+            from the same origin. Response headers came from the live response; page and script source was parsed in the
+            browser. {scan.checks.length} checks ran, {passed.length} passed,{' '}
+            {scan.checks.filter((check) => check.status === 'error').length} errored.
+          </p>
+          <p className="sheet-note">
+            No request left the scope allowlist. The engine cannot be pointed at another host: the target path is fixed
+            in the build and every request is checked against it before it is sent.
+          </p>
 
-        <h3>1 — Summary</h3>
-        <p>
-          {scan.score.bySeverity.critical} critical, {scan.score.bySeverity.high} high, {scan.score.bySeverity.medium}{' '}
-          medium and {scan.score.bySeverity.low} low findings across {scan.pages.length} pages. OWASP categories touched:{' '}
-          {scan.score.owaspCovered.join(', ') || 'none'}.
-        </p>
-        <p>
-          The mean score is the arithmetic mean of every finding's CVSS base score. It sits next to the worst single
-          score on purpose: an average alone hides the outlier, and a maximum alone hides the pile.
-        </p>
-
-        <h3>2 — Scope and method</h3>
-        <p>
-          Covered: {scan.pages.map((page) => page.path).join(', ')} and {scan.scripts.length} script resources served
-          from the same origin. Response headers came from the live response. Page and script source was parsed in the
-          browser. {scan.checks.length} checks ran, {passed.length} passed,{' '}
-          {scan.checks.filter((check) => check.status === 'error').length} errored.
-        </p>
-        <p className="paper-note">
-          No request left the scope allowlist. The assessment engine cannot be pointed at another host: the target path
-          is fixed in the build and every request is checked against it before it is sent.
-        </p>
-
-        <h3>3 — Findings</h3>
-        {scan.findings.map((finding, index) => (
-          <section key={`${finding.ruleId}-${index}`} className="paper-finding">
-            <div className="paper-finding-head">
-              <span className="mono paper-num">{String(index + 1).padStart(2, '0')}</span>
-              <span className={`paper-score paper-${finding.severity}`}>{finding.score.toFixed(1)}</span>
-              <h4>{finding.title}</h4>
-            </div>
-            <p className="paper-meta">
-              {finding.ruleId} · {finding.cwe} · OWASP {finding.owasp.id} {finding.owasp.name} · {finding.location} ·
-              confidence {finding.confidence}
-            </p>
-            <p className="paper-label">Observed</p>
-            <pre className="paper-evidence">{finding.evidence}</pre>
-            <p>{finding.detail}</p>
-            <p className="paper-label">Fix</p>
-            <p>{finding.remediation}</p>
-            <p className="paper-meta mono">{finding.vector}</p>
-          </section>
-        ))}
-
-        <h3>Appendix A — response headers as served</h3>
-        <table className="paper-table">
-          <tbody>
-            {(scan.pages[0]?.headers ?? []).map((header) => (
-              <tr key={header.name}>
-                <th className="mono">{header.name}</th>
-                <td className="mono">{header.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <h3>Appendix B — artefact probes</h3>
-        <table className="paper-table">
-          <tbody>
-            {scan.resources.map((probe) => (
-              <tr key={probe.path}>
-                <th className="mono">{probe.path}</th>
-                <td>
-                  {probe.status || 'error'} — {probe.note}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <h3>Appendix C — checks that passed</h3>
-        <ul className="paper-passed">
-          {passed.map((check) => (
-            <li key={check.id}>
-              <span className="mono">{check.id}</span> {check.title}
-            </li>
+          <h2 className="sheet-h2">
+            <span className="sheet-n">03</span> Findings
+          </h2>
+          {scan.findings.map((finding, index) => (
+            <section className={`sheet-finding sev-b-${finding.severity}`} key={`${finding.ruleId}-${index}`}>
+              <div className="sheet-finding-head">
+                <span className="sheet-idx">{String(index + 1).padStart(2, '0')}</span>
+                <span className="sheet-score">{finding.score.toFixed(1)}</span>
+                <span className="sheet-sev">{finding.severity}</span>
+                <h3>{finding.title}</h3>
+              </div>
+              <p className="sheet-finding-meta">
+                {finding.ruleId} · {finding.cwe} · OWASP {finding.owasp.id} {finding.owasp.name} · {finding.location} ·
+                confidence {finding.confidence}
+              </p>
+              <p className="sheet-label">Observed</p>
+              <pre className="sheet-evidence">{finding.evidence}</pre>
+              <p>{finding.detail}</p>
+              <p className="sheet-label">Fix</p>
+              <p>{finding.remediation}</p>
+              <p className="sheet-vector">CVSS 3.1 {finding.vector}</p>
+            </section>
           ))}
-        </ul>
-      </article>
-    </div>
+
+          <h2 className="sheet-h2">
+            <span className="sheet-n">A</span> Response headers as served
+          </h2>
+          <table className="sheet-table">
+            <tbody>
+              {(scan.pages[0]?.headers ?? []).map((header) => (
+                <tr key={header.name}>
+                  <th>{header.name}</th>
+                  <td>{header.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h2 className="sheet-h2">
+            <span className="sheet-n">B</span> Artefact probes
+          </h2>
+          <table className="sheet-table">
+            <tbody>
+              {scan.resources.map((probe) => (
+                <tr key={probe.path}>
+                  <th>{probe.path}</th>
+                  <td>
+                    {probe.status || 'error'} — {probe.note}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h2 className="sheet-h2">
+            <span className="sheet-n">C</span> Checks that passed
+          </h2>
+          <ul className="sheet-passed">
+            {passed.map((check) => (
+              <li key={check.id}>
+                <span>{check.id}</span> {check.title}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </Section>
   );
 }

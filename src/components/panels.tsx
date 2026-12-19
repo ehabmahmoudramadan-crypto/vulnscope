@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import type { ReactNode } from 'react';
+import Counter from './Counter';
 import type { ProgressEvent, ScanResult, Severity } from '../engine';
 import { HEADER_RULES } from '../engine';
 import groundTruth from '../data/demo-ground-truth.json';
@@ -19,7 +21,9 @@ export function SeverityLegend({ scan }: { scan: ScanResult }) {
       {SEVERITY_ORDER.map((severity) => (
         <li key={severity} style={{ color: SEV_INK[severity] }}>
           <span className="legend-glyph">{GLYPH[severity]}</span>
-          <span className="legend-n">{scan.score.bySeverity[severity]}</span>
+          <span className="legend-n">
+            <Counter value={scan.score.bySeverity[severity]} duration={620} />
+          </span>
           <span className="legend-k">{severity}</span>
         </li>
       ))}
@@ -28,20 +32,20 @@ export function SeverityLegend({ scan }: { scan: ScanResult }) {
 }
 
 export function RunFacts({ scan }: { scan: ScanResult }) {
-  const facts = [
-    { k: 'Findings', v: String(scan.findings.length) },
-    { k: 'Highest', v: scan.score.max.toFixed(1) },
-    { k: 'Mean', v: scan.score.average.toFixed(1) },
-    { k: 'Checks', v: String(scan.checks.length) },
-    { k: 'Duration', v: `${scan.durationMs} ms` },
-    { k: 'Run', v: scan.id },
+  const facts: Array<{ k: string; node: ReactNode }> = [
+    { k: 'Findings', node: <Counter value={scan.findings.length} duration={560} /> },
+    { k: 'Highest', node: <Counter value={scan.score.max} decimals={1} duration={700} /> },
+    { k: 'Mean', node: <Counter value={scan.score.average} decimals={1} duration={760} /> },
+    { k: 'Checks', node: <Counter value={scan.checks.length} duration={600} /> },
+    { k: 'Duration', node: <><Counter value={scan.durationMs} duration={640} /> ms</> },
+    { k: 'Run', node: <>{scan.id}</> },
   ];
   return (
     <ul className="facts">
       {facts.map((fact) => (
         <li key={fact.k}>
           <span className="fact-k">{fact.k}</span>
-          <span className="fact-v">{fact.v}</span>
+          <span className="fact-v">{fact.node}</span>
         </li>
       ))}
     </ul>
@@ -148,12 +152,14 @@ export function CoverageTable({ scan }: { scan: ScanResult }) {
       <div className="cov-cell">
         <span className="cov-k">Found</span>
         <span className="cov-big">
-          {covered.length}
+          <Counter value={covered.length} duration={560} />
           <span>/{planted.length}</span>
         </span>
         <ul className="cov-list ok">
-          {covered.map((ruleId) => (
-            <li key={ruleId}>{ruleId}</li>
+          {covered.map((ruleId, index) => (
+            <li key={ruleId} style={{ animationDelay: `${index * 26}ms` }}>
+              {ruleId}
+            </li>
           ))}
         </ul>
       </div>

@@ -787,6 +787,7 @@ tr.is-ours td:first-child { box-shadow: inset 2px 0 0 var(--low); }
 /* ---------- the work surface ---------- */
 
 .workspace {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border: 1px solid var(--line2);
@@ -984,4 +985,90 @@ tr.is-ours td:first-child { box-shadow: inset 2px 0 0 var(--low); }
   .sheet-passed { columns: 1; }
 
   .foot { padding: 16px 12px 32px; grid-template-columns: 1fr; }
+}
+
+/* ---------- interaction: every control answers a pointer, a key and a click ---------- */
+
+.btn,
+.tab,
+.fitem,
+.disc-head,
+.pane-nav-btn,
+.pane-back,
+a {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease,
+    box-shadow 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+
+.btn:hover:not(:disabled) { border-color: var(--line3); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); background: #fff; }
+
+.tab:hover { background: var(--bg2); color: var(--fg); }
+.tab:active { transform: translateY(1px); }
+
+.fitem:active { background: var(--bg3); }
+
+.disc-head:active { background: var(--bg3); }
+
+.pane-nav-btn:active:not(:disabled) { transform: scale(0.93); }
+
+a:hover { color: #fff; }
+
+.btn:focus-visible,
+.tab:focus-visible,
+.fitem:focus-visible,
+.disc-head:focus-visible,
+.pane-nav-btn:focus-visible,
+.pane-back:focus-visible,
+a:focus-visible,
+[role='tab']:focus-visible {
+  outline: 2px solid var(--low);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.fitem:focus-visible { outline-offset: -2px; }
+
+.view-anim { animation: viewIn 200ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.insp-fade { animation: fadeIn 180ms ease-out both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+  z-index: 2;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: var(--low);
+  animation: sweep 1.15s ease-in-out infinite;
+}
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.cov-list li { animation: chipIn 220ms ease-out both; }
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* tablet: the list keeps its own scroll so the open finding stays in view */
+@media (min-width: 761px) and (max-width: 1040px) {
+  .workspace { grid-template-columns: 1fr; }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--line2); }
+  .flist { max-height: 44vh; overflow-y: auto; }
 }

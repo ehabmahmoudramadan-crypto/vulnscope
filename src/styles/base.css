@@ -446,10 +446,10 @@ tr.check-error td { background: rgba(240, 192, 74, 0.045); }
 }
 .cov-list.ok li { color: var(--ok-ink); border-color: var(--ok-line); background: var(--ok-bg); }
 .cov-list.warn li { color: var(--med-ink); border-color: var(--med-line); background: var(--med-bg); }
-.sev-edge-critical { --sev: var(--crit); }
-.sev-edge-high { --sev: var(--high); }
-.sev-edge-medium { --sev: var(--med); }
-.sev-edge-low { --sev: var(--low); }
+.sev-edge-critical { --sev: var(--crit); --sev-ink: var(--crit-ink); --sev-bg: var(--crit-bg); }
+.sev-edge-high { --sev: var(--high); --sev-ink: var(--high-ink); --sev-bg: var(--high-bg); }
+.sev-edge-medium { --sev: var(--med); --sev-ink: var(--med-ink); --sev-bg: var(--med-bg); }
+.sev-edge-low { --sev: var(--low); --sev-ink: var(--low-ink); --sev-bg: var(--low-bg); }
 
 .cov-empty { font-size: 11.5px; line-height: 1.45; color: var(--fg3); }
 

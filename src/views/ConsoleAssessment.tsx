@@ -53,7 +53,15 @@ export default function ConsoleAssessment({
   const first = findings[0];
   const fallbackKey = first ? `${first.ruleId}-0` : null;
   const selected = picked ?? fallbackKey;
-  const selectedFinding = findings.find((finding, index) => `${finding.ruleId}-${index}` === selected) ?? first;
+  const selectedIndex = Math.max(
+    0,
+    findings.findIndex((finding, index) => `${finding.ruleId}-${index}` === selected),
+  );
+  const selectedFinding = findings[selectedIndex] ?? first;
+  const step = (delta: number) => {
+    const next = findings[selectedIndex + delta];
+    if (next) setPicked(`${next.ruleId}-${selectedIndex + delta}`);
+  };
 
   const sub = scan
     ? `${findings.length} findings across ${scan.pages.length} pages. The worst is ${findings[0].title.toLowerCase()}, at ${scan.score.max.toFixed(1)}.`
@@ -92,14 +100,25 @@ export default function ConsoleAssessment({
         </div>
       ) : null}
 
-      <div className="workspace">
+      <div className={`workspace${picked ? ' is-detail' : ''}`}>
         <section className="pane">
           <header className="pane-head">
             <h2>Findings</h2>
             <span className="pane-meta">{scan ? `${findings.length} · CVSS order` : `${ALL_RULES.length} rules ready`}</span>
           </header>
           {running && !scan ? <Skeleton /> : null}
-          {scan ? <FindingsList findings={findings} selected={selected} onSelect={setPicked} /> : null}
+          {scan ? (
+            <FindingsList
+              findings={findings}
+              selected={selected}
+              onSelect={(key) => {
+                setPicked(key);
+                if (window.matchMedia('(max-width: 760px)').matches) {
+                  document.querySelector('.workspace')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                }
+              }}
+            />
+          ) : null}
           {!scan && !running ? (
             <div className="pane-empty">
               <p>No run yet. The engine fetches the three demo pages, reads the headers, parses the scripts it ships and runs every rule against what came back.</p>
@@ -111,8 +130,34 @@ export default function ConsoleAssessment({
         </section>
 
         <section className="pane pane-detail">
+          <header className="pane-head">
+            <button type="button" className="pane-back" onClick={() => setPicked(null)}>
+              ← Findings
+            </button>
+            <h2>{selectedFinding ? `Finding ${selectedIndex + 1} of ${findings.length}` : 'Finding'}</h2>
+            <div className="pane-nav">
+              <button
+                type="button"
+                className="pane-nav-btn"
+                onClick={() => step(-1)}
+                disabled={selectedIndex <= 0}
+                aria-label="Previous finding"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                className="pane-nav-btn"
+                onClick={() => step(1)}
+                disabled={selectedIndex >= findings.length - 1}
+                aria-label="Next finding"
+              >
+                ↓
+              </button>
+            </div>
+          </header>
           {selectedFinding ? (
-            <Inspector finding={selectedFinding} index={findings.indexOf(selectedFinding)} />
+            <Inspector finding={selectedFinding} index={selectedIndex} />
           ) : (
             <div className="pane-empty">
               <p>Select a finding to read its evidence here.</p>

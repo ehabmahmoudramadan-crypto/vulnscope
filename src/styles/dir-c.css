@@ -257,6 +257,13 @@
   .kpi-wide { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .kpis { grid-template-columns: 1fr; }
-  .kpi-v { font-size: 34px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi { padding: 13px 14px; }
+  .kpi-v { font-size: 30px; }
+  .kpi-wide, .kpi-meta { grid-column: 1 / -1; }
+  [data-dir='c'] .matrix .matrix-sev { width: 44px; }
+  [data-dir='c'] .matrix .matrix-total { width: 38px; }
+  [data-dir='c'] .matrix th { font-size: 7.5px; letter-spacing: 0.04em; padding: 3px 3px; }
+  [data-dir='c'] .matrix .matrix-cat { font-size: 10.5px; padding: 6px 6px 6px 0; }
+  [data-dir='c'] .matrix td { padding: 6px 4px; font-size: 11px; }
 }

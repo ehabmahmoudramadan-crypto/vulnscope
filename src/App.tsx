@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ProgressEvent, ScanResult, Severity } from './engine';
+import type { ProgressEvent, ScanResult } from './engine';
 import { ALL_RULES, ENGINE_VERSION, runScan } from './engine';
 import AssessmentView from './components/AssessmentView';
 import ReportView from './components/ReportView';
@@ -14,15 +14,6 @@ const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'report', label: 'Report' },
   { id: 'research', label: 'Research' },
 ];
-
-const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low'];
-const GLYPH: Record<Severity, string> = { critical: '◆', high: '▲', medium: '●', low: '▪' };
-const SEV_INK: Record<Severity, string> = {
-  critical: 'var(--crit)',
-  high: 'var(--high)',
-  medium: 'var(--med)',
-  low: 'var(--low)',
-};
 
 function Mark() {
   return (
@@ -54,57 +45,6 @@ function DirectionBar({ dir, onPick }: { dir: Dir; onPick: (next: Dir) => void }
         ))}
       </div>
       <span className="dirbar-aud">{current.audience}</span>
-    </div>
-  );
-}
-
-function RunStrip({ scan, running }: { scan: ScanResult | null; running: boolean }) {
-  const cells: Array<{ k: string; v: string; title?: string; cls?: string }> = [
-    {
-      k: 'target',
-      v: scan ? scan.target.replace(/^https?:\/\/[^/]+/, '') : '/demo/**',
-      cls: 'is-target',
-      title: scan?.target,
-    },
-    { k: 'run', v: scan?.id ?? '—' },
-    { k: 'findings', v: scan ? String(scan.findings.length) : '—' },
-    { k: 'highest', v: scan ? scan.score.max.toFixed(1) : '—' },
-    { k: 'mean', v: scan ? scan.score.average.toFixed(1) : '—' },
-    {
-      k: 'checks',
-      v: scan ? String(scan.checks.length) : '—',
-      title: scan
-        ? `${scan.checks.filter((c) => c.status === 'pass').length} passed · ${scan.checks.filter((c) => c.status === 'error').length} errored`
-        : undefined,
-    },
-    { k: 'duration', v: scan ? `${scan.durationMs} ms` : '—' },
-    { k: 'engine', v: `${ENGINE_VERSION} · ${ALL_RULES.length} rules` },
-  ];
-
-  return (
-    <div className="strip" role="status" aria-label="Last run">
-      {cells.map((cell) => (
-        <div className="strip-cell" key={cell.k} title={cell.title}>
-          <span className="strip-k">{cell.k}</span>
-          <span className={`strip-v${cell.cls ? ` ${cell.cls}` : ''}`}>{cell.v}</span>
-        </div>
-      ))}
-      <div className="strip-sev">
-        {scan ? (
-          SEVERITY_ORDER.map((severity) => (
-            <div className="strip-sev-cell" key={severity} title={`${severity} findings`}>
-              <span className="glyph" style={{ color: SEV_INK[severity] }}>
-                {GLYPH[severity]}
-              </span>
-              <span style={{ color: SEV_INK[severity] }}>{scan.score.bySeverity[severity]}</span>
-            </div>
-          ))
-        ) : (
-          <div className="strip-sev-cell" style={{ color: 'var(--fg3)' }}>
-            {running ? 'scanning' : 'no run yet'}
-          </div>
-        )}
-      </div>
     </div>
   );
 }
@@ -182,13 +122,9 @@ export default function App() {
           <div className="bar-right">
             <span className={`led${running ? ' is-live' : error ? ' is-err' : scan ? ' is-done' : ''}`} />
             <span className="bar-state">{state}</span>
-            <button type="button" className="btn btn-primary" onClick={start} disabled={running}>
-              {running ? 'Running…' : scan ? 'Re-run' : 'Run assessment'}
-            </button>
           </div>
         </header>
         <DirectionBar dir={dir} onPick={pick} />
-        <RunStrip scan={scan} running={running} />
       </div>
 
       <main className="main">

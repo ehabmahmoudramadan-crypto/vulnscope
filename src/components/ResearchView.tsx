@@ -2,6 +2,7 @@ import type { ScanResult } from '../engine';
 import { HEADER_RULES } from '../engine';
 import researchRaw from '../data/research.json';
 import groundTruth from '../data/demo-ground-truth.json';
+import PageHead from './PageHead';
 import { Section } from './ui';
 
 interface RuleRow {
@@ -110,10 +111,14 @@ export default function ResearchView({ scan }: { scan: ScanResult | null }) {
 
   return (
     <>
+      <PageHead
+        eyebrow="Research"
+        title="Does it actually detect anything?"
+        sub="A rule set is a set of guesses about what dangerous code looks like. These numbers measure how often the guesses are right, on a corpus published in the repository so they can be checked or contradicted."
+      />
       <Section
         title="Results"
         meta={`n = ${research.corpus.samples} files · generated ${research.generated.slice(0, 10)}`}
-        note="A rule set is a set of guesses about what dangerous code looks like. These numbers measure how often the guesses are right, on a corpus published in the repository so they can be checked or contradicted."
       >
         <div className="stat-row">
           <div className="stat">

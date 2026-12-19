@@ -1,5 +1,6 @@
 import type { ScanResult, Severity } from '../engine';
 import { downloadJson, downloadPdf } from '../lib/pdf';
+import PageHead from './PageHead';
 import { Section } from './ui';
 
 const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low'];
@@ -23,21 +24,22 @@ export default function ReportView({ scan, onRun }: { scan: ScanResult | null; o
   const passed = scan.checks.filter((check) => check.status === 'pass');
 
   return (
-    <Section
-      title="Report"
-      meta={`A4 · ${scan.findings.length} findings · scan ${scan.id}`}
-      note="One PDF, built from this run: summary, scope and method, every finding with its evidence and fix, and the raw response headers in an appendix. Nothing in it is written by hand."
-      actions={
-        <div className="sec-actions">
-          <button type="button" className="btn btn-sm" onClick={() => downloadJson(scan)}>
-            Download JSON
-          </button>
-          <button type="button" className="btn btn-sm btn-primary" onClick={() => downloadPdf(scan)}>
-            Download PDF
-          </button>
-        </div>
-      }
-    >
+    <>
+      <PageHead
+        eyebrow="Report"
+        title="The deliverable"
+        sub={`A four-part PDF built from this run: summary, scope and method, every finding with its evidence and fix, and the raw response headers in an appendix. Nothing in it is written by hand. ${scan.findings.length} findings · scan ${scan.id}.`}
+        actions={
+          <>
+            <button type="button" className="btn" onClick={() => downloadJson(scan)}>
+              Download JSON
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => downloadPdf(scan)}>
+              Download PDF
+            </button>
+          </>
+        }
+      />
       <div className="sheet-wrap">
         <article className="sheet">
           <header className="sheet-head">
@@ -154,6 +156,6 @@ export default function ReportView({ scan, onRun }: { scan: ScanResult | null; o
           </ul>
         </article>
       </div>
-    </Section>
+    </>
   );
 }

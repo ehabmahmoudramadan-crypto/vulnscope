@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: 'InterVar';
-  src: url('./fonts/inter-var.woff2') format('woff2');
+  src: url('../fonts/inter-var.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: 'JBMono';
-  src: url('./fonts/jbmono-var.woff2') format('woff2');
+  src: url('../fonts/jbmono-var.woff2') format('woff2');
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;

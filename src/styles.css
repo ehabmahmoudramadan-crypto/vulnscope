@@ -1,8 +1,6 @@
-/* The workbench is one build with three visual directions. base.css holds the
-   structure and the tokens each direction overrides; the direction files hold
-   what actually differs: palette, type scale and how findings are presented. */
+/* One structure, one palette: the workbench is a dark operations console where
+   colour is reserved for severity. base.css holds the structure and the tokens;
+   console.css holds the finding list and the detail pane beside it. */
 
 @import './styles/base.css';
-@import './styles/dir-a.css';
-@import './styles/dir-b.css';
-@import './styles/dir-c.css';
+@import './styles/console.css';

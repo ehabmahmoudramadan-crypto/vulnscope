@@ -697,46 +697,6 @@ tr.is-ours td:first-child { box-shadow: inset 2px 0 0 var(--low); }
   .layout { display: block; }
 }
 
-/* ---------- direction switch (comparison build only) ---------- */
-
-.dirbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 16px;
-  background: var(--bg1);
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.dirbar::-webkit-scrollbar { display: none; }
-.dirbar-k {
-  font: 600 8.5px/1 var(--ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fg3);
-  white-space: nowrap;
-}
-.dirbar-opts { display: flex; gap: 4px; }
-.diropt {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 9px;
-  border: 1px solid var(--line2);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--fg2);
-  cursor: pointer;
-  font: 500 11.5px/1 var(--ui);
-  white-space: nowrap;
-}
-.diropt:hover { color: var(--fg); border-color: var(--line3); }
-.diropt.is-on { background: var(--bg3); color: var(--fg); border-color: var(--line3); }
-.diropt-code { font: 600 10px/1 var(--mono); color: var(--fg3); }
-.diropt.is-on .diropt-code { color: var(--fg); }
-.dirbar-aud { margin-left: auto; color: var(--fg3); font-size: 11px; white-space: nowrap; }
-
 /* ---------- page head ---------- */
 
 .page-head {
@@ -968,8 +928,6 @@ tr.is-ours td:first-child { box-shadow: inset 2px 0 0 var(--low); }
   .tabs { grid-area: tabs; width: 100%; margin-bottom: 8px; }
   .tab { flex: 1; text-align: center; padding: 8px 6px; }
 
-  .dirbar { padding: 6px 12px; gap: 8px; }
-  .dirbar-aud { display: none; }
 
   .main { padding: 2px 12px 40px; }
 
@@ -984,8 +942,6 @@ tr.is-ours td:first-child { box-shadow: inset 2px 0 0 var(--low); }
   .facts li { padding: 0 10px; min-width: 0; }
   .facts li:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
   .legend { gap: 12px; flex-wrap: wrap; }
-  .diropt-name { display: none; }
-  .diropt { padding: 5px 9px; }
   .workspace { scroll-margin-top: 92px; }
 
   .workspace { min-height: 0; border-radius: 3px; grid-template-columns: 1fr; }

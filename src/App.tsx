@@ -4,8 +4,6 @@ import { ALL_RULES, ENGINE_VERSION, runScan } from './engine';
 import AssessmentView from './components/AssessmentView';
 import ReportView from './components/ReportView';
 import ResearchView from './components/ResearchView';
-import { DIRECTIONS, readDirection } from './directions';
-import type { Dir } from './directions';
 
 type Tab = 'assessment' | 'report' | 'research';
 
@@ -25,33 +23,8 @@ function Mark() {
   );
 }
 
-function DirectionBar({ dir, onPick }: { dir: Dir; onPick: (next: Dir) => void }) {
-  const current = DIRECTIONS.find((item) => item.id === dir) ?? DIRECTIONS[0];
-  return (
-    <div className="dirbar">
-      <span className="dirbar-k">Design direction</span>
-      <div className="dirbar-opts" role="group" aria-label="Design direction">
-        {DIRECTIONS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`diropt${dir === item.id ? ' is-on' : ''}`}
-            aria-pressed={dir === item.id}
-            onClick={() => onPick(item.id)}
-          >
-            <span className="diropt-code">{item.code}</span>
-            <span className="diropt-name">{item.name}</span>
-          </button>
-        ))}
-      </div>
-      <span className="dirbar-aud">{current.audience}</span>
-    </div>
-  );
-}
-
 export default function App() {
   const [tab, setTab] = useState<Tab>('assessment');
-  const [dir, setDir] = useState<Dir>(readDirection);
   const [scan, setScan] = useState<ScanResult | null>(null);
   const [log, setLog] = useState<ProgressEvent[]>([]);
   const [running, setRunning] = useState(false);
@@ -73,17 +46,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => setDir(readDirection());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
-  const pick = (next: Dir) => {
-    setDir(next);
-    window.history.replaceState(null, '', `#${next}`);
-  };
-
-  useEffect(() => {
     if (started.current) return;
     started.current = true;
     void start();
@@ -92,7 +54,7 @@ export default function App() {
   const state = error ? 'stopped' : running ? 'running' : scan ? 'complete' : 'idle';
 
   return (
-    <div className="app" data-dir={dir}>
+    <div className="app">
       <div className="topstack">
         <header className="bar">
           <div className="bar-left">
@@ -124,12 +86,11 @@ export default function App() {
             <span className="bar-state">{state}</span>
           </div>
         </header>
-        <DirectionBar dir={dir} onPick={pick} />
       </div>
 
       <main className="main">
         {tab === 'assessment' ? (
-          <AssessmentView scan={scan} log={log} running={running} error={error} onRun={start} dir={dir} />
+          <AssessmentView scan={scan} log={log} running={running} error={error} onRun={start} />
         ) : null}
         {tab === 'report' ? <ReportView scan={scan} onRun={start} /> : null}
         {tab === 'research' ? <ResearchView scan={scan} /> : null}
